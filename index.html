@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point KAT — 2025–26 Playoff Playmaking</title>
+<meta property="og:title" content="Point KAT — 2025–26 Playoff Playmaking">
+<meta property="og:description" content="KAT has turned into a real playmaker in the 2025–26 NBA Playoffs. #2 in pass efficiency. Historic regular-season-to-playoffs jump.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rust:      #8B4A33;
+  --slate:     #97928A;
+  --cream:     #f5f0e8;
+  --parchment: #ede6d8;
+  --dark:      #2a1f17;
+  --dark2:     #3d2e22;
+  --dark3:     #56412f;
+  --sand:      #DABB9F;
+  --gold:      #c8943a;
+  --border:    rgba(156, 93, 65, 0.22);
+  --kb:        #006BB6;
+  --ko:        #F58426;
+  --up:        #2d6e3e;
+  --down:      #8b2020;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'Barlow', sans-serif;
+  line-height: 1.5;
+}
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--dark);
+  border-bottom: 3px solid var(--rust);
+  padding: 11px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+.topbar-brand .accent { color: var(--ko); }
+
+.topbar-meta {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+/* ── Hero ── */
+.hero {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+  opacity: 0.72;
+}
+
+.hero-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent 0%, rgba(42,31,23,0.85) 55%, var(--dark) 100%);
+  padding: 90px 6% 40px;
+}
+
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ko);
+  margin-bottom: 10px;
+}
+
+.hero-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(32px, 5.5vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  color: white;
+  letter-spacing: 0.02em;
+  max-width: 560px;
+}
+
+.hero-sub {
+  margin-top: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.42);
+}
+
+/* ── Content ── */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.story {
+  padding: 52px 0 0;
+}
+
+/* ── Section header ── */
+.sec-eye {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rust);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.sec-eye::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.sec-hed {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.sec-hed .kat  { color: var(--kb); }
+.sec-hed .rank { color: var(--rust); }
+
+.sec-dek {
+  font-size: 15px;
+  color: var(--dark3);
+  line-height: 1.65;
+  max-width: 580px;
+  margin-bottom: 22px;
+}
+
+/* ── Stat pills ── */
+.pills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  background: var(--dark);
+  border: 1px solid rgba(156,93,65,0.3);
+  padding: 11px 16px;
+  flex: 1;
+  min-width: 130px;
+}
+
+.pill-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--kb);
+  line-height: 1;
+}
+
+.pill-lbl {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-top: 5px;
+}
+
+/* ── Chart card ── */
+.chart-card {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+}
+
+.chart-card-hd {
+  background: var(--dark);
+  border-bottom: 3px solid var(--rust);
+  padding: 11px 16px 9px;
+}
+
+.chart-card-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+.chart-card-title .accent { color: var(--ko); }
+
+.chart-card-sub {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-top: 3px;
+}
+
+.chart-card-body { padding: 14px 16px 16px; }
+
+.chart-bg {
+  background: #f0ebe0;
+  border: 1px solid var(--border);
+}
+
+/* ── Legend ── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 12px;
+}
+
+.leg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--dark2);
+  letter-spacing: 0.05em;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.leg-dot     { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.leg-diamond { width: 9px;  height: 9px;  transform: rotate(45deg); flex-shrink: 0; }
+.leg-line    { width: 20px; height: 3px;  flex-shrink: 0; }
+
+/* ── Source ── */
+.source {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-top: 10px;
+}
+
+/* ── Footer ── */
+footer {
+  background: var(--dark);
+  border-top: 3px solid var(--rust);
+  padding: 28px 5%;
+  margin-top: 72px;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+footer .accent { color: var(--ko); }
+
+@media (max-width: 600px) {
+  .hero-overlay { padding: 60px 20px 28px; }
+  .wrap { padding: 0 16px; }
+  .story { padding: 40px 0 0; }
+  .topbar-meta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="topbar-brand">Point <span class="accent">KAT</span></div>
+  <div class="topbar-meta">2025–26 Playoffs · New York Knicks</div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <img src="kat_pass.png" alt="Karl-Anthony Towns making a pass">
+  <div class="hero-overlay">
+    <div class="hero-eyebrow">2025–26 NBA Playoffs</div>
+    <h1 class="hero-headline">KAT has turned into<br>a real playmaker.</h1>
+    <div class="hero-sub">Karl-Anthony Towns · New York Knicks</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ── Section 1: Arrow chart ── -->
+  <section class="story">
+    <div class="sec-eye">Assists per 36 minutes</div>
+    <h2 class="sec-hed">From big man to <span class="kat">Point KAT</span>.</h2>
+    <p class="sec-dek">
+      KAT's assist rate more than doubled from the regular season to the playoffs —
+      the biggest leap of any top-10 playoff playmaker. He went from a 3.5 AST/36 pace
+      in the regular season to 7.2 in the postseason.
+    </p>
+    <div class="chart-card">
+      <div class="chart-card-hd">
+        <div class="chart-card-title">Point <span class="accent">KAT</span> — Regular Season → Playoffs</div>
+        <div class="chart-card-sub">AST per 36 min · 2025–26 · Top 8 by playoff AST/36 · Min 20 MPG · 3+ GP</div>
+      </div>
+      <div class="chart-card-body">
+        <div class="legend">
+          <div class="leg"><div class="leg-dot" style="background:var(--kb);border:2px solid white;box-shadow:0 0 0 1.5px var(--kb);"></div>Playoffs</div>
+          <div class="leg"><div class="leg-diamond" style="background:#7fb3d3;border:1px solid #888;"></div>Reg. Season</div>
+          <div class="leg"><div class="leg-line" style="background:var(--up);"></div>Improved</div>
+          <div class="leg"><div class="leg-line" style="background:var(--down);"></div>Declined</div>
+        </div>
+        <div class="chart-bg">
+          <svg id="arrowChart" style="width:100%;display:block;overflow:visible;"></svg>
+        </div>
+        <div class="source">stats.nba.com · @vj.basketball</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Section 2: Pass efficiency ── -->
+  <section class="story">
+    <div class="sec-eye">AST-to-pass % (adjusted)</div>
+    <h2 class="sec-hed"><span class="rank" id="passRankStr">#2</span> in the playoffs — every touch counts.</h2>
+    <p class="sec-dek">
+      KAT converts more of his passes into assists than almost anyone in the postseason,
+      despite low usage and a short time of possession per game.
+    </p>
+    <div class="pills">
+      <div class="pill">
+        <div class="pill-val" id="pillRate">—</div>
+        <div class="pill-lbl">AST-to-pass rate</div>
+      </div>
+      <div class="pill">
+        <div class="pill-val" id="pillPts">—</div>
+        <div class="pill-lbl">AST pts created/g</div>
+      </div>
+      <div class="pill">
+        <div class="pill-val" id="pillPoss">—</div>
+        <div class="pill-lbl">Time of possession/g</div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-hd">
+        <div class="chart-card-title">Point <span class="accent">KAT</span> — Pass efficiency ranking</div>
+        <div class="chart-card-sub">2025–26 Playoffs · Min 100 total min · Among 125 qualifying players</div>
+      </div>
+      <div class="chart-card-body">
+        <div class="chart-bg">
+          <svg id="passChart" style="width:100%;display:block;"></svg>
+        </div>
+        <div class="source">stats.nba.com · @vj.basketball</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Section 3: Full stats table ── -->
+  <section class="story">
+    <div class="sec-eye">Passing &amp; possession stats</div>
+    <h2 class="sec-hed">The full picture.</h2>
+    <p class="sec-dek">
+      KAT ranks near the top in every key passing metric — a historic jump for a traditional center.
+    </p>
+    <div class="chart-card">
+      <div class="chart-card-hd">
+        <div class="chart-card-title">KAT Passing stats · 2025–26 Playoffs</div>
+        <div class="chart-card-sub">Per 36 min · Among 125 qualifying playoff players · Min 100 total min</div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;background:var(--parchment);">
+        <thead>
+          <tr>
+            <th style="padding:9px 12px;text-align:left;background:var(--dark2);color:var(--sand);font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;border-bottom:1px solid var(--border);">Stat</th>
+            <th style="padding:9px 12px;text-align:right;background:var(--dark2);color:var(--sand);font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;border-bottom:1px solid var(--border);">Value (per 36)</th>
+            <th style="padding:9px 20px;text-align:left;background:var(--dark2);color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border-bottom:1px solid var(--border);">Rank</th>
+          </tr>
+        </thead>
+        <tbody id="passTableBody">
+          <!-- filled by JS -->
+        </tbody>
+      </table>
+      <div style="padding:10px 12px;font-size:11px;color:var(--dark3);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.06em;text-transform:uppercase;border-top:1px solid var(--border);">
+        Among 125 qualifying players · Min 100 total playoff minutes
+      </div>
+    </div>
+  </section>
+
+</div><!-- /wrap -->
+
+<footer>
+  <span class="accent">Point KAT</span> &nbsp;·&nbsp; 2025–26 NBA Playoffs &nbsp;·&nbsp; Data: stats.nba.com &nbsp;·&nbsp; @vj.basketball
+</footer>
+
+<script>
+// ─── Arrow Chart ──────────────────────────────────────────────────────────────
+function buildArrowChart(players) {
+  const sorted = [...players].sort((a, b) => b.po_ast36 - a.po_ast36).slice(0, 8);
+  const n = sorted.length;
+
+  const W      = 860;
+  const NAME_W = 82;
+  const hsR    = 20;
+  const HS_W   = hsR * 2 + 8;
+  const VAL_W  = 80;
+  const L      = NAME_W + HS_W;
+  const R      = VAL_W + 8;
+  const TOP    = 32;
+  const BOT    = 50;
+  const ROW_H  = 62;
+  const H      = TOP + n * ROW_H + BOT;
+  const chartW = W - L - R;
+
+  const svg = d3.select('#arrowChart')
+    .attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('height', H);
+
+  const defs = svg.append('defs');
+
+  const allVals = sorted.flatMap(p => [p.po_ast36, p.rs_ast36]);
+  const xMin = d3.min(allVals);
+  const xMax = d3.max(allVals);
+  const xPad = (xMax - xMin) * 0.06;
+  const x = d3.scaleLinear()
+    .domain([xMin - xPad, xMax + xPad])
+    .range([0, chartW]);
+
+  // Column headers
+  svg.append('text')
+    .attr('x', W - VAL_W).attr('y', TOP - 12)
+    .attr('text-anchor', 'start').attr('fill', '#2a1f17')
+    .attr('font-size', 13).attr('font-weight', 700)
+    .attr('font-family', 'Barlow Condensed, sans-serif').attr('letter-spacing', '0.04em')
+    .text('Playoffs');
+  svg.append('text')
+    .attr('x', W - VAL_W).attr('y', TOP - 1)
+    .attr('text-anchor', 'start').attr('fill', '#97928A')
+    .attr('font-size', 11).attr('font-family', 'Barlow Condensed, sans-serif').attr('letter-spacing', '0.04em')
+    .text('Reg. Season');
+
+  // Grid lines
+  x.ticks(5).forEach(t => {
+    svg.append('line')
+      .attr('x1', L + x(t)).attr('x2', L + x(t))
+      .attr('y1', TOP).attr('y2', TOP + n * ROW_H)
+      .attr('stroke', 'rgba(156,93,65,0.09)').attr('stroke-dasharray', '3,4');
+  });
+
+  // X axis
+  svg.append('g').attr('transform', `translate(${L},${TOP + n * ROW_H})`)
+    .call(d3.axisBottom(x).ticks(5).tickFormat(d => d.toFixed(1)))
+    .call(g => g.select('.domain').attr('stroke', 'rgba(156,93,65,0.3)'))
+    .call(g => g.selectAll('.tick line').attr('stroke', 'rgba(156,93,65,0.2)'))
+    .call(g => g.selectAll('text')
+      .attr('fill', '#97928A').attr('font-size', 11)
+      .attr('font-family', 'Barlow, sans-serif'));
+
+  svg.append('text')
+    .attr('x', L + chartW / 2).attr('y', H - 6)
+    .attr('text-anchor', 'middle').attr('fill', '#97928A')
+    .attr('font-size', 10).attr('font-family', 'Barlow Condensed, sans-serif')
+    .attr('letter-spacing', '0.12em').text('AST PER 36 MIN');
+
+  sorted.forEach((p, i) => {
+    const cy     = TOP + i * ROW_H + ROW_H / 2;
+    const px     = L + x(p.po_ast36);
+    const rx     = L + x(p.rs_ast36);
+    const rose   = p.po_ast36 >= p.rs_ast36;
+    const color  = rose ? '#2d6e3e' : '#8b2020';
+    const isKat  = p.is_kat;
+    const dotR   = 7;
+    const shrink = dotR + 2;
+
+    // KAT row highlight
+    if (isKat) {
+      svg.append('rect')
+        .attr('x', 2).attr('y', cy - ROW_H / 2 + 2)
+        .attr('width', W - 4).attr('height', ROW_H - 4)
+        .attr('fill', '#006BB6').attr('opacity', 0.05).attr('rx', 3);
+      svg.append('rect')
+        .attr('x', 2).attr('y', cy - ROW_H / 2 + 2)
+        .attr('width', W - 4).attr('height', ROW_H - 4)
+        .attr('fill', 'none').attr('stroke', '#006BB6')
+        .attr('stroke-width', 1.2).attr('opacity', 0.25).attr('rx', 3);
+    }
+
+    // Headshot clip + ring
+    const hsX    = NAME_W + hsR + 4;
+    const clipId = `ac${i}`;
+    defs.append('clipPath').attr('id', clipId)
+      .append('circle').attr('cx', hsX).attr('cy', cy).attr('r', hsR);
+    svg.append('circle').attr('cx', hsX).attr('cy', cy)
+      .attr('r', hsR + (isKat ? 2 : 1))
+      .attr('fill', isKat ? '#006BB6' : '#97928A')
+      .attr('opacity', isKat ? 1 : 0.28);
+    if (p.headshot) {
+      svg.append('image')
+        .attr('href', p.headshot)
+        .attr('x', hsX - hsR).attr('y', cy - hsR)
+        .attr('width', hsR * 2).attr('height', hsR * 2)
+        .attr('clip-path', `url(#${clipId})`);
+    }
+
+    // Name
+    const overrides = { 'Shai Gilgeous-Alexander': 'SGA', 'Cade Cunningham': 'Cade' };
+    const last = p.name.split(' ').pop();
+    const displayName = overrides[p.name] || last;
+    svg.append('text')
+      .attr('x', NAME_W - 2).attr('y', cy + 5)
+      .attr('text-anchor', 'end')
+      .attr('fill', isKat ? '#006BB6' : '#3d2e22')
+      .attr('font-size', isKat ? 16 : 14)
+      .attr('font-weight', isKat ? 700 : 500)
+      .attr('font-family', 'Barlow Condensed, sans-serif')
+      .attr('letter-spacing', '0.04em')
+      .text(displayName);
+
+    // Arrow
+    if (Math.abs(px - rx) >= 2) {
+      const mid   = `am${i}`;
+      const tailX = rx + (rose ? shrink : -shrink);
+      const tipX  = px + (rose ? -shrink : shrink);
+      defs.append('marker').attr('id', mid)
+        .attr('markerWidth', 7).attr('markerHeight', 7)
+        .attr('refX', 6).attr('refY', 3.5).attr('orient', 'auto')
+        .append('path').attr('d', 'M0,0 L0,7 L7,3.5z').attr('fill', color);
+      svg.append('line')
+        .attr('x1', tailX).attr('x2', tipX)
+        .attr('y1', cy).attr('y2', cy)
+        .attr('stroke', color)
+        .attr('stroke-width', isKat ? 2.5 : 1.8)
+        .attr('marker-end', `url(#${mid})`);
+    }
+
+    // RS diamond
+    const ds = dotR - 1;
+    svg.append('rect')
+      .attr('x', rx - ds).attr('y', cy - ds)
+      .attr('width', ds * 2).attr('height', ds * 2)
+      .attr('transform', `rotate(45,${rx},${cy})`)
+      .attr('fill', '#7fb3d3').attr('stroke', '#666').attr('stroke-width', 0.7);
+
+    // PO circle
+    svg.append('circle').attr('cx', px).attr('cy', cy)
+      .attr('r', isKat ? dotR + 1 : dotR)
+      .attr('fill', isKat ? '#006BB6' : '#3d3d3d')
+      .attr('stroke', 'white').attr('stroke-width', 1.5);
+
+    // Value labels
+    const valX = W - VAL_W;
+    svg.append('text')
+      .attr('x', valX).attr('y', cy + 1)
+      .attr('text-anchor', 'start')
+      .attr('fill', isKat ? '#006BB6' : '#2a1f17')
+      .attr('font-size', 15).attr('font-weight', 700)
+      .attr('font-family', 'Barlow Condensed, sans-serif')
+      .text(p.po_ast36.toFixed(1));
+    svg.append('text')
+      .attr('x', valX).attr('y', cy + 15)
+      .attr('text-anchor', 'start')
+      .attr('fill', '#97928A')
+      .attr('font-size', 12)
+      .attr('font-family', 'Barlow Condensed, sans-serif')
+      .text(p.rs_ast36.toFixed(1));
+  });
+}
+
+// ─── Pass Efficiency Bar Chart ────────────────────────────────────────────────
+function buildPassChart(players) {
+  const top10 = players.slice(0, 10);
+
+  const W      = 860;
+  const ROW_H  = 44;
+  const NAME_W = 175;
+  const VAL_W  = 55;
+  const L      = NAME_W + 8;
+  const R      = VAL_W + 10;
+  const H      = top10.length * ROW_H + 30;
+
+  const svg = d3.select('#passChart')
+    .attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('height', H);
+
+  const maxVal = d3.max(top10, d => d.ast_to_pass_pct_adj);
+  const x = d3.scaleLinear()
+    .domain([0, maxVal * 1.08])
+    .range([0, W - L - R]);
+
+  top10.forEach((p, i) => {
+    const cy       = i * ROW_H + ROW_H / 2;
+    const isKat    = p.is_kat;
+    const barW     = x(p.ast_to_pass_pct_adj);
+    const barColor = isKat ? '#006BB6' : 'rgba(156,93,65,0.25)';
+    const txtColor = isKat ? '#006BB6' : '#3d2e22';
+
+    if (isKat) {
+      svg.append('rect')
+        .attr('x', 0).attr('y', i * ROW_H)
+        .attr('width', W).attr('height', ROW_H)
+        .attr('fill', '#006BB6').attr('opacity', 0.05);
+    }
+
+    // Rank
+    svg.append('text')
+      .attr('x', 10).attr('y', cy + 5)
+      .attr('fill', isKat ? '#006BB6' : '#97928A')
+      .attr('font-size', 12).attr('font-weight', isKat ? 700 : 400)
+      .attr('font-family', 'Barlow Condensed, sans-serif')
+      .text(`#${p.rank}`);
+
+    // Name
+    const overrides = { 'Shai Gilgeous-Alexander': 'SGA', 'Karl-Anthony Towns': 'KAT' };
+    const displayName = overrides[p.name] || p.name.split(' ').pop();
+    svg.append('text')
+      .attr('x', NAME_W - 4).attr('y', cy + 5)
+      .attr('text-anchor', 'end').attr('fill', txtColor)
+      .attr('font-size', isKat ? 16 : 13)
+      .attr('font-weight', isKat ? 700 : 500)
+      .attr('font-family', 'Barlow Condensed, sans-serif')
+      .text(displayName);
+
+    // Team tag
+    svg.append('text')
+      .attr('x', NAME_W + 4).attr('y', cy + 4)
+      .attr('fill', '#97928A').attr('font-size', 10)
+      .attr('font-family', 'Barlow Condensed, sans-serif')
+      .attr('letter-spacing', '0.06em')
+      .text(p.team);
+
+    // Bar
+    svg.append('rect')
+      .attr('x', L).attr('y', i * ROW_H + 13)
+      .attr('width', barW).attr('height', ROW_H - 24)
+      .attr('fill', barColor).attr('rx', 2);
+
+    // Value label
+    svg.append('text')
+      .attr('x', L + barW + 6).attr('y', cy + 5)
+      .attr('fill', isKat ? '#006BB6' : '#56412f')
+      .attr('font-size', isKat ? 14 : 12)
+      .attr('font-weight', isKat ? 700 : 400)
+      .attr('font-family', 'Barlow Condensed, sans-serif')
+      .text((p.ast_to_pass_pct_adj * 100).toFixed(1) + '%');
+  });
+
+  // Axis label
+  svg.append('text')
+    .attr('x', L + x(maxVal * 1.08) / 2).attr('y', H - 5)
+    .attr('text-anchor', 'middle').attr('fill', '#97928A')
+    .attr('font-size', 10).attr('font-family', 'Barlow Condensed, sans-serif')
+    .attr('letter-spacing', '0.12em')
+    .text('AST-TO-PASS % (ADJUSTED)');
+}
+
+// ─── Stats table ──────────────────────────────────────────────────────────────
+function buildTable(passing, poss) {
+  const kat_pass = passing.find(p => p.is_kat);
+  const kat_poss = poss.find(p => p.is_kat);
+  if (!kat_pass || !kat_poss) return;
+
+  // Update pill values dynamically
+  document.getElementById('passRankStr').textContent = '#' + kat_pass.rank;
+  document.getElementById('pillRate').textContent    = (kat_pass.ast_to_pass_pct_adj * 100).toFixed(1) + '%';
+  document.getElementById('pillPts').textContent     = kat_pass.ast_pts_created.toFixed(1);
+  document.getElementById('pillPoss').textContent    = kat_poss.time_of_poss.toFixed(1) + ' min';
+
+  const mpg   = kat_pass.min_total / kat_pass.gp;
+  const per36 = v => (v / mpg * 36);
+
+  const rows = [
+    { stat: 'AST-to-Pass Rate (adj)',   val: (kat_pass.ast_to_pass_pct_adj * 100).toFixed(1) + '%',  rank: '#' + kat_pass.rank,                       key: true  },
+    { stat: 'AST Points Created',       val: per36(kat_pass.ast_pts_created).toFixed(1) + ' pts',    rank: '#' + kat_pass.ast_pts_rank,                key: false },
+    { stat: 'Passes Made',              val: per36(kat_pass.passes_per_game).toFixed(1),             rank: '#' + kat_pass.passes_rank,                 key: false },
+    { stat: 'Time of Possession',       val: per36(kat_poss.time_of_poss).toFixed(1) + ' min',       rank: '#' + kat_poss.time_of_poss_rank,           key: false },
+    { stat: 'Front Court Touches',      val: per36(kat_poss.front_ct_touches).toFixed(1),            rank: '#' + kat_poss.front_ct_touches_rank,       key: false },
+    { stat: 'Avg Seconds Per Touch',    val: kat_poss.avg_sec_per_touch.toFixed(2) + 's',            rank: '#' + kat_poss.avg_sec_per_touch_rank,      key: false },
+  ];
+
+  const tbody = document.getElementById('passTableBody');
+  tbody.innerHTML = rows.map((r, i) => {
+    const last  = i === rows.length - 1;
+    const bb    = last ? '' : 'border-bottom:1px solid var(--border);';
+    const rowBg = r.key ? 'background:rgba(139,74,51,0.08);' : (i % 2 === 0 ? 'background:rgba(0,0,0,0.02);' : '');
+    return `
+      <tr style="${rowBg}">
+        <td style="padding:11px 12px;${bb}color:var(--dark);font-size:13px;font-weight:500;">${r.stat}</td>
+        <td style="padding:11px 12px;${bb}text-align:right;font-family:'Barlow Condensed',sans-serif;font-weight:700;color:${r.key ? 'var(--rust)' : 'var(--dark)'};font-size:${r.key ? 17 : 14}px;">${r.val}</td>
+        <td style="padding:11px 20px;${bb}font-family:'Barlow Condensed',sans-serif;color:${r.key ? 'var(--rust)' : 'var(--dark3)'};font-size:${r.key ? 16 : 13}px;font-weight:${r.key ? 700 : 600};">${r.rank}</td>
+      </tr>`;
+  }).join('');
+}
+
+// ─── Load & render ────────────────────────────────────────────────────────────
+fetch('kat_data.json').then(r => r.json()).then(buildArrowChart);
+
+fetch('kat_passing.json').then(r => r.json()).then(buildPassChart);
+
+Promise.all([
+  fetch('kat_passing.json').then(r => r.json()),
+  fetch('kat_possessions.json').then(r => r.json()),
+]).then(([pass, poss]) => buildTable(pass, poss));
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "De'Aaron Fox",
+    "player_id": "1628368",
+    "po_ast36": 6.29,
+    "rs_ast36": 7.18,
+    "gp": 11,
+    "mpg": 33.3,
+    "headshot": "headshots/1628368.png",
+    "is_kat": false
+  },
+  {
+    "name": "Dyson Daniels",
+    "player_id": "1630700",
+    "po_ast36": 6.52,
+    "rs_ast36": 6.42,
+    "gp": 6,
+    "mpg": 27.6,
+    "headshot": "headshots/1630700.png",
+    "is_kat": false
+  },
+  {
+    "name": "Cade Cunningham",
+    "player_id": "1630595",
+    "po_ast36": 6.61,
+    "rs_ast36": 10.51,
+    "gp": 14,
+    "mpg": 40.8,
+    "headshot": "headshots/1630595.png",
+    "is_kat": false
+  },
+  {
+    "name": "Jalen Brunson",
+    "player_id": "1628973",
+    "po_ast36": 6.72,
+    "rs_ast36": 6.99,
+    "gp": 12,
+    "mpg": 36.2,
+    "headshot": "headshots/1628973.png",
+    "is_kat": false
+  },
+  {
+    "name": "Jrue Holiday",
+    "player_id": "201950",
+    "po_ast36": 6.77,
+    "rs_ast36": 7.43,
+    "gp": 5,
+    "mpg": 38.3,
+    "headshot": "headshots/201950.png",
+    "is_kat": false
+  },
+  {
+    "name": "Jayson Tatum",
+    "player_id": "1628369",
+    "po_ast36": 6.77,
+    "rs_ast36": 5.86,
+    "gp": 6,
+    "mpg": 36.3,
+    "headshot": "headshots/1628369.png",
+    "is_kat": false
+  },
+  {
+    "name": "LeBron James",
+    "player_id": "2544",
+    "po_ast36": 6.85,
+    "rs_ast36": 7.82,
+    "gp": 10,
+    "mpg": 38.4,
+    "headshot": "headshots/2544.png",
+    "is_kat": false
+  },
+  {
+    "name": "Stephon Castle",
+    "player_id": "1642264",
+    "po_ast36": 7.09,
+    "rs_ast36": 8.87,
+    "gp": 13,
+    "mpg": 33.6,
+    "headshot": "headshots/1642264.png",
+    "is_kat": false
+  },
+  {
+    "name": "Karl-Anthony Towns",
+    "player_id": "1626157",
+    "po_ast36": 7.18,
+    "rs_ast36": 3.5,
+    "gp": 12,
+    "mpg": 30.1,
+    "headshot": "headshots/1626157.png",
+    "is_kat": true
+  },
+  {
+    "name": "Shai Gilgeous-Alexander",
+    "player_id": "1628983",
+    "po_ast36": 7.62,
+    "rs_ast36": 7.14,
+    "gp": 10,
+    "mpg": 36.8,
+    "headshot": "headshots/1628983.png",
+    "is_kat": false
+  },
+  {
+    "name": "Scottie Barnes",
+    "player_id": "1630567",
+    "po_ast36": 7.91,
+    "rs_ast36": 6.37,
+    "gp": 7,
+    "mpg": 39.0,
+    "headshot": "headshots/1630567.png",
+    "is_kat": false
+  },
+  {
+    "name": "Nikola Joki\u0107",
+    "player_id": "203999",
+    "po_ast36": 8.66,
+    "rs_ast36": 11.08,
+    "gp": 6,
+    "mpg": 39.5,
+    "headshot": "headshots/203999.png",
+    "is_kat": false
+  }
+]
